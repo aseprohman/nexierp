@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/*
+ * Portal ECOM (toko online) — palet indigo/slate bersih. Token `brand` dipetakan
+ * ke skala indigo agar komponen cukup memakai kelas `brand-*` (pola mockup).
+ */
+@theme {
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
+  --color-brand-950: #1e1b4b;
+
+  --color-cloud-50: #f8fafc;
+  --color-cloud-100: #f1f5f9;
+  --color-cloud-200: #e2e8f0;
+  --color-cloud-300: #cbd5e1;
+  --color-cloud-400: #94a3b8;
+
+  --color-ink: #0f172a;
+}
+
+:root {
+  --radius: 0.75rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cloud-100);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fokus ring konsisten untuk elemen form portal. */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 1px;
+}

@@ -1,0 +1,17 @@
+{
+  "$ komentar": "Manifest modul yang SUDAH ditegakkan satu sumber (packages/schemas ↔ web ↔ api). Guard scripts/guard-satu-sumber.mjs memverifikasi hanya modul di sini. barisLokal = file web lokal yang masih diizinkan berisi tipe baris tabel (sisa wire-shape lintas modul); kosongkan saat modul pemakainya bermigrasi. Kunci modul CORE = nama folder packages/schemas/src/core (moduleKey DB-nya tetap 'system'). Portofolio ini hanya menyertakan 4 modul.",
+  "modul": {
+    "core": {
+      "barisLokal": []
+    },
+    "inv": {
+      "barisLokal": []
+    },
+    "ecom": {
+      "barisLokal": []
+    },
+    "ai": {
+      "barisLokal": []
+    }
+  }
+}

@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+out/
+*.tsbuildinfo
+.next/
+
+# Turbo
+.turbo/
+
+# Environment & credential — JANGAN pernah commit nilai asli
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor & OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
+
+# Misc
+.cache/
+tmp/
+.rundev/
+
+# Dump DB & arsip hapus (artefak lokal, tidak pernah commit)
+nexierp*.sql
+*.sql
+arsip-hapus-*.tgz
+
+# Media seed (berkas unduhan + manifest fileId env-lokal)
+apps/api/src/core/database/seed/ecom/media-fashion/

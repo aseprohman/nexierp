@@ -1,0 +1,15 @@
+packages:
+  - "apps/*"
+  - "apps/portal/*"
+  - "packages/*"
+
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+  "@scarf/scarf": false
+  argon2: true
+  esbuild: true
+  msgpackr-extract: false
+  # OCR engine (transitive officeparser) — build script tak dibutuhkan:
+  # impor pengetahuan modul AI mematikan OCR (extractAttachments: false).
+  tesseract.js: false

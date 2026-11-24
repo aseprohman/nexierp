@@ -1,0 +1,312 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../../node_modules/react-big-calendar/lib/css/react-big-calendar.css";
+
+/* Tremor ships utility classes generated from its own preset — make Tailwind v4 scan it */
+@source "../../node_modules/@tremor/react";
+
+/* Tremor builds chart color classes at runtime (stroke-blue-500, bg-emerald-500, …)
+   — safelist them so the charts render with the intended palette. */
+@source inline("{bg,text,stroke,fill,ring,border}-{blue,sky,cyan,indigo,violet,emerald,amber,rose,red,green,teal,orange,slate}-{50,100,200,300,400,500,600,700,800,900}");
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.7rem;
+
+  /* Soft blue palette */
+  --background: #f5f8fd;
+  --foreground: #24344d;
+  --card: #ffffff;
+  --card-foreground: #24344d;
+  --popover: #ffffff;
+  --popover-foreground: #24344d;
+  --primary: #4b7de0;
+  --primary-foreground: #f6f9ff;
+  --secondary: #e8eefb;
+  --secondary-foreground: #3560b5;
+  --muted: #eef2f9;
+  --muted-foreground: #64769a;
+  --accent: #e8eefb;
+  --accent-foreground: #3560b5;
+  --destructive: #dc5b57;
+  --destructive-foreground: #fff5f5;
+  --success: #2f9e6e;
+  --warning: #d99029;
+  --border: #dfe6f2;
+  --input: #d6dfee;
+  --ring: #4b7de0;
+  --chart-1: #4b7de0;
+  --chart-2: #7ba7ef;
+  --chart-3: #2f9e6e;
+  --chart-4: #d99029;
+  --chart-5: #8f7ce8;
+  --sidebar: #2563eb;
+  --sidebar-foreground: #eff4ff;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #1d4ed8;
+  --sidebar-accent: #ffffff1a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #ffffff29;
+  --sidebar-ring: #93c5fd;
+
+  /* Tremor design tokens (light) — aligned with the soft blue palette */
+  --color-tremor-background: #f8fafd;
+  --color-tremor-background-muted: #eef2f9;
+  --color-tremor-background-subtle: #e8eefb;
+  --color-tremor-background-emphasis: #3a4a66;
+  --color-tremor-border: #dfe6f2;
+  --color-tremor-card: #ffffff;
+  --color-tremor-content-subtle: #8c9bb5;
+  --color-tremor-content: #64769a;
+  --color-tremor-content-emphasis: #4a5b7a;
+  --color-tremor-content-strong: #24344d;
+  --color-tremor-content-inverted: #ffffff;
+  --color-tremor-brand-faint: #eef4ff;
+  --color-tremor-brand-muted: #c7dbfb;
+  --color-tremor-brand-subtle: #93b8f5;
+  --color-tremor-brand: #4b7de0;
+  --color-tremor-brand-emphasis: #3560b5;
+  --color-tremor-brand-inverted: #ffffff;
+  --color-tremor-ring: #c7dbfb;
+  --shadow-tremor-input: 0 1px 2px 0 rgb(36 52 77 / 0.06);
+  --shadow-tremor-card: 0 1px 3px 0 rgb(36 52 77 / 0.08), 0 1px 2px -1px rgb(36 52 77 / 0.06);
+  --shadow-tremor-dropdown: 0 4px 6px -1px rgb(36 52 77 / 0.1), 0 2px 4px -2px rgb(36 52 77 / 0.08);
+  --text-tremor-default: 0.875rem;
+  --text-tremor-default--line-height: 1.375rem;
+  --text-tremor-label: 0.75rem;
+  --text-tremor-label--line-height: 1rem;
+  --text-tremor-label--font-weight: 500;
+  --text-tremor-small: 0.75rem;
+  --text-tremor-small--line-height: 1.125rem;
+  --text-tremor-title: 1rem;
+  --text-tremor-title--line-height: 1.5rem;
+  --text-tremor-title--font-weight: 600;
+  --text-tremor-metric: 1.75rem;
+  --text-tremor-metric--line-height: 2.125rem;
+  --text-tremor-metric--font-weight: 700;
+  --text-tremor-metric--letter-spacing: -0.02em;
+}
+
+.dark {
+  --background: #131c2c;
+  --foreground: #e3eaf6;
+  --card: #1a2537;
+  --card-foreground: #e3eaf6;
+  --popover: #1a2537;
+  --popover-foreground: #e3eaf6;
+  --primary: #7ba7ef;
+  --primary-foreground: #101a2b;
+  --secondary: #24324a;
+  --secondary-foreground: #b9cef3;
+  --muted: #24324a;
+  --muted-foreground: #93a3c2;
+  --accent: #24324a;
+  --accent-foreground: #b9cef3;
+  --destructive: #e0706c;
+  --destructive-foreground: #1a0f0f;
+  --border: #2a3a55;
+  --input: #2a3a55;
+  --ring: #7ba7ef;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-input;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* Mode cetak: saat #print-area dirender (mis. label barcode), hanya area itu
+   yang tampil di hasil cetak/PDF. Halaman tanpa #print-area tetap mencetak
+   konten utama secara normal. */
+@media print {
+  body:has(#print-area) * {
+    visibility: hidden;
+  }
+  body:has(#print-area) #print-area,
+  body:has(#print-area) #print-area * {
+    visibility: visible !important;
+  }
+  body:has(#print-area) #print-area {
+    display: flex !important;
+    position: fixed;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+  }
+}
+
+/* Tooltip chart (Recharts & Tremor — sama-sama dirender di dalam
+   .recharts-tooltip-wrapper): box biru gelap transparan + teks putih agar
+   hover box terlihat jelas di semua modul. */
+.recharts-tooltip-wrapper > div {
+  background-color: rgba(23, 37, 84, 0.92) !important;
+  border: 1px solid rgba(147, 184, 245, 0.4) !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  box-shadow: 0 8px 24px rgb(2 6 23 / 0.35) !important;
+  backdrop-filter: blur(4px);
+}
+.recharts-tooltip-wrapper p {
+  color: #fff !important;
+}
+.recharts-tooltip-wrapper .recharts-tooltip-item {
+  color: #fff !important;
+}
+/* garis pemisah label pada tooltip Tremor */
+.recharts-tooltip-wrapper .border-b {
+  border-color: rgba(147, 184, 245, 0.35) !important;
+}
+
+/* react-big-calendar → soft blue override */
+.rbc-calendar {
+  @apply bg-card text-card-foreground rounded-xl border;
+  font-family: inherit;
+}
+.rbc-toolbar {
+  @apply mb-4 flex-wrap gap-2;
+}
+.rbc-toolbar .rbc-btn-group button {
+  @apply border-border bg-card text-foreground hover:bg-accent hover:text-accent-foreground transition-colors;
+}
+.rbc-toolbar .rbc-btn-group button.rbc-active {
+  @apply bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground;
+}
+.rbc-toolbar-label {
+  @apply font-semibold text-card-foreground;
+}
+.rbc-month-view,
+.rbc-time-view,
+.rbc-agenda-view {
+  @apply border-border rounded-lg overflow-hidden;
+}
+.rbc-header {
+  @apply bg-muted/60 text-muted-foreground text-xs uppercase tracking-wide py-2;
+}
+.rbc-day-bg + .rbc-day-bg,
+.rbc-month-row + .rbc-month-row {
+  @apply border-border;
+}
+.rbc-off-range-bg {
+  @apply bg-muted/40;
+}
+.rbc-today {
+  @apply bg-primary/5;
+}
+.rbc-event {
+  @apply !bg-primary/90 !text-primary-foreground rounded-md border-0 text-xs;
+}
+.rbc-event.rbc-selected {
+  @apply !bg-primary;
+}
+.rbc-agenda-view table.rbc-agenda-table thead > tr > th {
+  @apply bg-muted/60 text-muted-foreground text-xs uppercase tracking-wide py-2;
+}
+.rbc-agenda-view table.rbc-agenda-table tbody > tr > td {
+  @apply border-border py-2 text-sm;
+}
+.rbc-time-view .rbc-allday-cell,
+.rbc-time-content {
+  @apply border-border;
+}
+.rbc-time-header-content,
+.rbc-time-slot,
+.rbc-timeslot-group {
+  @apply border-border;
+}
+.rbc-current-time-indicator {
+  @apply bg-destructive;
+}
+
+/* ============================================================
+   Tema WhatsApp CRM (modul whatsapp-crm) — APPEND dari
+   mockup-crm-wa. Tambahan token & utility, tidak mengubah
+   token design system existing di atas.
+   ============================================================ */
+:root {
+  --wa-green: #075e54;
+  --wa-teal: #128c7e;
+  --wa-light: #25d366;
+  --wa-bubble-in: #ffffff;
+  --wa-bubble-out: #d9fdd3;
+}
+
+/* Latar percakapan ala WhatsApp — pola lembut */
+.chat-bg {
+  background-color: #efeae2;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(7, 94, 84, 0.04) 0 2px, transparent 2px),
+    radial-gradient(circle at 70% 60%, rgba(7, 94, 84, 0.03) 0 2px, transparent 2px);
+  background-size: 140px 140px, 200px 200px;
+}
+
+/* Scrollbar tipis untuk panel chat & halaman modul WA */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 9999px;
+}
