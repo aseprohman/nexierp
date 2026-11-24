@@ -14,6 +14,13 @@ with a shared RBAC/IAM kernel and a strict, guard-enforced layering discipline.
 | Database | PostgreSQL 17 (+ TimescaleDB, pg_cron), 85 numbered DDL patches |
 | Deployment | Podman rootless + Quadlet systemd units behind nginx |
 
+> **About this repository** — the source code published here is a **curated excerpt only**:
+> it exists to give a short overview of the codebase structure, the libraries used, and the
+> architectural patterns. It is **not** the full production system — the figures above (LOC,
+> module count, DDL patches) describe the complete internal system, while this repo keeps a
+> representative subset of modules with sample features. The documentation below describes
+> the full-system architecture for context.
+
 ---
 
 ## System architecture
