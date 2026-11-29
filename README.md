@@ -414,10 +414,6 @@ re-derived:
 blueprint doc → ddl/*.sql → core_routes + @nexierp/schemas → OpenAPI (/api/docs-json) → E2E evidence
 ```
 
-The Dexie/prototyping skill family (`prototype-*`, `mockup-generator`,
-`dexie-to-postgres-ddl`, …) is **retired** — only the active pipeline is
-shown below.
-
 ### End-to-end wiring
 
 ```
