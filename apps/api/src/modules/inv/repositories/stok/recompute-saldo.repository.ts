@@ -29,7 +29,7 @@
  *    TERRESERVASI ikut dipesan — stok terkunci utk picking;
  *  - qty_tersedia = on_hand - dipesan (dihitung recompute — komentar DDL);
  *  - nilai_persediaan = Σ nilai_persatuan × qty_selesai sisi masuk − sisi
- *    keluar (snapshot valuasi saat SELESAI, termasuk tambahan landed cost);
+ *    keluar (snapshot valuasi saat SELESAI);
  *  - baris agregat qty 0 (lot terkonsumsi penuh) tidak dibangun;
  *  - CHECK `ck_inv_saldo_on_hand` menegakkan saldo >= 0 — gerakan minus yang
  *    melebihi saldo akan gagal keras di sini (invariant INV-BR03).

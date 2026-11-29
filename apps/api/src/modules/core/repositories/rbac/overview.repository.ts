@@ -30,36 +30,10 @@ import {
   coreUsers,
 } from "@/core/database/schema/core";
 import type { Db, Tx } from "@/core/database/unit-of-work";
-import type { AuditTrailEntry, ModuleKey } from "@nexierp/schemas";
+import type { AuditTrailEntry } from "@nexierp/schemas";
 
-import { isoRequired } from "@/modules/core/shared/views";
+import { toAuditTrailView } from "@/modules/core/repositories/security/audit-trail.repository";
 import type { SystemOverviewStatsV2 } from "@/modules/core/types/overview-types";
-
-/** Baris mentah core_audit_trail (subset recentAudit overview). */
-type AuditTrailDbRow = typeof coreAuditTrail.$inferSelect;
-
-/** Mapper baris → AuditTrailEntry (port `auditToView`) — moduleKey dari JOIN. */
-function toAuditTrailView(
-  r: AuditTrailDbRow,
-  moduleKey: ModuleKey | null,
-): AuditTrailEntry {
-  return {
-    id: r.id,
-    at: isoRequired(r.at),
-    actorUserId: r.idCoreUsers,
-    actorName: r.actorName,
-    moduleKey,
-    entityType: r.entityType,
-    entityId: r.entityId,
-    action: r.action,
-    beforeValue: r.beforeValue ?? null,
-    afterValue: r.afterValue ?? null,
-    severity: r.severity,
-    ipAddress: r.ipAddress,
-    userAgent: r.userAgent,
-    requestId: r.requestId,
-  };
-}
 
 @Injectable()
 export class OverviewRepository {

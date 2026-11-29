@@ -4,8 +4,8 @@
  *
  * Yang diuji: perilaku helper paket yang jadi dasar logika backend INV
  * (hitungSelisih, susunKunciKombinasi D-19, lewatiAmbangApproval CFG-INV-08/09,
- * hitungBobotAlokasi/bagiAlokasi landed CFG-INV-11, hitungQtySaranReorder A-03,
- * bandingkanFefo CFG-INV-02) — dipakai PenyesuaianService, LandedService,
+ * hitungBobotAlokasi/bagiAlokasi, hitungQtySaranReorder A-03,
+ * bandingkanFefo CFG-INV-02) — dipakai PenyesuaianService,
  * LaporanService, GerakanService.
  */
 import {
@@ -66,7 +66,7 @@ describe("INV — helper domain (paket schemas, dipakai backend INV)", () => {
     });
   });
 
-  describe("landed cost — hitungBobotAlokasi + bagiAlokasi (CFG-INV-11)", () => {
+  describe("helper alokasi — hitungBobotAlokasi + bagiAlokasi (core packages)", () => {
     it("bobot NILAI = nilai gerakan; QTY = qty; BERAT/VOLUME NULL → 0 (D-15)", () => {
       const baris = [
         { nilai: 1_440_000, qty: 480, berat: null, volume: null },
@@ -77,7 +77,7 @@ describe("INV — helper domain (paket schemas, dipakai backend INV)", () => {
       expect(hitungBobotAlokasi("BERAT", baris)).toEqual([0, 1200]);
       expect(hitungBobotAlokasi("VOLUME", baris)).toEqual([0, 2400]);
     });
-    it("bagiAlokasi — porsi jumlah PERSIS total_biaya (potret seed LC 228.000)", () => {
+    it("bagiAlokasi — porsi jumlah PERSIS total biaya (228.000)", () => {
       const porsi = bagiAlokasi(228_000, [1_440_000, 840_000]);
       const jumlah = Math.round(porsi.reduce((a, b) => a + b, 0) * 100) / 100;
       expect(jumlah).toBe(228_000);

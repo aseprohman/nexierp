@@ -111,6 +111,8 @@ export class GerakanService {
    * MENUNGGU_STOK. PATCH 09: satu panggilan = HEADER baru + SATU detail
    * (kontrak lama kirim baris per baris — setiap POST dokumennya sendiri;
    * baris lanjutan satu nomor tidak ada di jalur API).
+   * entity_id_sumber header & baris = nomor dokumen (tidak pernah NULL;
+   * baris memakai kontrak key bila input mengirimnya).
    */
   async create(
     input: {
@@ -182,7 +184,8 @@ export class GerakanService {
         totalLangkah: 1,
         tanggalJadwal,
         jenisSumber: input.jenisSumber,
-        entityIdSumber: null,
+        // entity_id_sumber header = nomor dokumen gerakan (keputusan 2026-11-28 — tidak pernah NULL).
+        entityIdSumber: nomor,
         idCoreUsers: ctx.actor?.id && ctx.actor.id > 0 ? ctx.actor.id : null,
         idCoreUsersPenyusun: ctx.actor?.id && ctx.actor.id > 0 ? ctx.actor.id : null,
         idLokasiSumber: input.idLokasiSumber,
@@ -200,7 +203,8 @@ export class GerakanService {
         // D-48: lokasi hidup di header — detail override NULL.
         idLokasiSumber: null,
         idLokasiTujuan: null,
-        entityIdSumber: input.entityIdSumber ?? null,
+        // kunci baris = kontrak key bila dikirim; fallback nomor dokumen (satu panggilan = satu detail — PATCH 09).
+        entityIdSumber: input.entityIdSumber ?? nomor,
       });
 
       await this.audit.append(tx, [

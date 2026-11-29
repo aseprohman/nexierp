@@ -82,7 +82,7 @@ export interface RbacTestContext {
 export function ensureTestEnv(): void {
   process.env.DATABASE_URL =
     process.env.DATABASE_URL ??
-    "postgresql://nexierp:ganti-password@localhost:15433/nexierp_test";
+    "postgresql://nexierp:9639fce7ac9e246ab1bc3741@localhost:15433/nexierp_test";
   process.env.JWT_ACCESS_SECRET ??= "rbac-spec-secret";
   process.env.JWT_REFRESH_SECRET ??= "rbac-spec-refresh";
   // MinIO podman dev (127.0.0.1:19000->9000) — fitur files ikut di-boot
@@ -90,7 +90,7 @@ export function ensureTestEnv(): void {
   // bootstrap (pola sama dengan default DATABASE_URL di atas).
   process.env.MINIO_ENDPOINT ??= "127.0.0.1:19000";
   process.env.MINIO_ACCESS_KEY ??= "nexierp";
-  process.env.MINIO_SECRET_KEY ??= "minio-secret-key-placeholder";
+  process.env.MINIO_SECRET_KEY ??= "7a83686bd9190186c2ab588c";
   process.env.MINIO_BUCKET ??= "nexierp";
 }
 

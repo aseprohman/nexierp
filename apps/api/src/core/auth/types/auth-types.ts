@@ -46,12 +46,6 @@ export type ChangePasswordBody = z.infer<typeof changePasswordBodySchema>;
 export type AktivasiBody = z.infer<typeof aktivasiBodySchema>;
 export type KirimUlangAktivasiBody = z.infer<typeof kirimUlangAktivasiBodySchema>;
 
-/* Konstanta job sweep token auth (core_auth_tokens [SESSION] — ddl/81;
- * pola baku job ecom — interval ms dari env AUTH_TOKEN_SWEEP_INTERVAL_MS,
- * 0 = mati). */
-export const AUTH_TOKEN_SWEEP_AWAL_MS = 15_000;
-export const AUTH_TOKEN_SWEEP_MATI_MS = 60_000;
-
 /** Payload access token yang di-issue AuthService.login/refresh. */
 export interface AccessTokenPayload {
   sub: number;
