@@ -401,7 +401,7 @@ specified in [AGENTS.md](AGENTS.md) and enforced by the guard scripts referenced
 
 ---
 
-## Skills Pipeline / LLM Workflow Development Workflow
+## Skills Pipeline / AI LLM Development Workflow
 
 This system is built by LLM coding agents driven by a locked library of
 **~80 skills** (`~/.agents/skills/` in the internal workspace). Every
