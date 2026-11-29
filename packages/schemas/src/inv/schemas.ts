@@ -5,12 +5,11 @@
  * unik via API (partial-unique DB), qty > 0 (ck_inv_gerakan_qty_diminta),
  * sumber ≠ tujuan (ck_inv_gerakan_lokasi_beda), kedaluwarsa > produksi
  * (ck_inv_lot_serial_tanggal), maks > min (ck_inv_produk_maks), faktor > 0
- * (ck_inv_unit_konversi_faktor), total landed > 0 (ck_inv_landed_total).
+ * (ck_inv_unit_konversi_faktor).
  */
 import { z } from "zod";
 
 import {
-  DASAR_ALOKASI,
   FREKUENSI_HITUNG,
   JENIS_GERAKAN,
   JENIS_LOKASI,
@@ -531,39 +530,6 @@ export const mutasiDariGrSchema = z.object({
 export type MutasiDariGr = z.infer<typeof mutasiDariGrSchema>;
 
 /* ------------------------------------------------------------------ */
-/* Landed cost                                                         */
-/* ------------------------------------------------------------------ */
-
-export const landedCreateSchema = z
-  .object({
-    nomorPoRef: z.string().trim().min(1, "Nomor PO referensi wajib.").max(150),
-    dasarAlokasi: z.enum(DASAR_ALOKASI).default("NILAI"),
-    totalBiaya: moneySchema.positive("Total biaya harus > 0."),
-    tanggalDokumen: tanggalSchema.nullish(),
-    catatan: z.string().max(5000).nullish(),
-  });
-export type LandedCreate = z.infer<typeof landedCreateSchema>;
-
-export const landedUpdateSchema = landedCreateSchema
-  .partial()
-  .extend({ version: z.number().int().min(1) });
-export type LandedUpdate = z.infer<typeof landedUpdateSchema>;
-
-/** Alokasikan ke gerakan penerimaan target (items = gerakan yang dinilai). */
-export const landedAlokasiSchema = z.object({
-  idInvGerakanStok: z
-    .array(idRefSchema)
-    .min(1, "Pilih minimal satu gerakan penerimaan target."),
-  version: z.number().int().min(1),
-});
-export type LandedAlokasi = z.infer<typeof landedAlokasiSchema>;
-
-export const landedBatalSchema = z.object({
-  alasan: z.string().trim().min(3, "Alasan pembatalan wajib.").max(300),
-});
-export type LandedBatal = z.infer<typeof landedBatalSchema>;
-
-/* ------------------------------------------------------------------ */
 /* Query list (server-side pagination — STD-04)                        */
 /* ------------------------------------------------------------------ */
 
@@ -744,7 +710,6 @@ export const cfgInvValuesSchema = z
       ambangNilai: moneySchema.nullable(),
     }),
     "CFG-INV-10": z.enum(CFG_REORDER_OPSI),
-    "CFG-INV-11": z.enum(DASAR_ALOKASI),
     "CFG-INV-12": qtySchema.min(0).max(365),
     "CFG-INV-13": z.enum(CFG_ATP_OPSI),
   })

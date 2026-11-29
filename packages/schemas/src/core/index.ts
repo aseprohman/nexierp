@@ -26,3 +26,6 @@ export * from "./tenants";
 // Referensi wilayah Indonesia (ddl/42-core-wilayah.sql — master lintas modul
 // pemilik CORE; konsumen ECOM alamat member & SHP payload ongkir).
 export * from "./wilayah";
+// Helper alokasi biaya landed lintas modul (ddl/90 refactor 2026-11-25 —
+// dinaikkan dari inv/tipe.ts; konsumen inv & purchasing via barrel).
+export * from "./alokasi";

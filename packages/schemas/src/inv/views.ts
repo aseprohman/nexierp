@@ -9,7 +9,6 @@ import { z } from "zod";
 
 import { moneySchema } from "./schemas";
 import {
-  DASAR_ALOKASI,
   FREKUENSI_HITUNG,
   JENIS_GERAKAN,
   JENIS_LOKASI,
@@ -21,7 +20,6 @@ import {
   STATUS_LOT_SERIAL,
   STATUS_MUTASI,
   STATUS_PENYESUAIAN,
-  STATUS_LANDED,
   STATUS_RESERVASI,
   SISTEM_VALUASI,
   TIPE_ATRIBUT,
@@ -261,7 +259,7 @@ export const lotSerialViewSchema = z.object({
 export type LotSerialView = z.infer<typeof lotSerialViewSchema>;
 
 /* ------------------------------------------------------------------ */
-/* Operasi — gerakan, penyesuaian, landed                              */
+/* Operasi — gerakan, penyesuaian                                      */
 /* ------------------------------------------------------------------ */
 
 export const gerakanStokViewSchema = z.object({
@@ -431,35 +429,6 @@ export const grEligibleViewSchema = z.object({
   jumlahBaris: z.number().int(),
 });
 export type GrEligibleView = z.infer<typeof grEligibleViewSchema>;
-
-export const landedItemViewSchema = z.object({
-  id,
-  idInvGerakanStok: id,
-  nomorGerakan: z.string(),
-  kodeProduk: z.string(),
-  namaProduk: z.string(),
-  bobot: z.number(),
-  nilaiAlokasi: z.number(),
-});
-export type LandedItemView = z.infer<typeof landedItemViewSchema>;
-
-export const landedViewSchema = z.object({
-  id,
-  kode: z.string(),
-  nomorPoRef: z.string(),
-  dasarAlokasi: z.enum(DASAR_ALOKASI),
-  totalBiaya: z.number(),
-  tanggalDokumen: iso,
-  status: z.enum(STATUS_LANDED),
-  catatan: z.string().nullable(),
-  items: z.array(landedItemViewSchema),
-  /** Terdistribusi = Σ nilai_alokasi items (harus = totalBiaya saat DIALOKASIKAN). */
-  totalAlokasi: z.number(),
-  version: z.number().int(),
-  createdAt: iso,
-  updatedAt: iso,
-});
-export type LandedView = z.infer<typeof landedViewSchema>;
 
 /* ------------------------------------------------------------------ */
 /* Read model — saldo, ATP, laporan, dashboard                         */

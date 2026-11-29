@@ -104,14 +104,6 @@ export const LABEL_STATUS_MUTASI: Record<StatusMutasi, string> = {
 };
 export type StatusPenyesuaian = (typeof STATUS_PENYESUAIAN)[number];
 
-/** enum_status_landed. */
-export const STATUS_LANDED = ["DITERIMA", "DIALOKASIKAN", "DITUNDA", "DIBATALKAN"] as const;
-export type StatusLanded = (typeof STATUS_LANDED)[number];
-
-/** enum_dasar_alokasi (CFG-INV-11; BERAT/VOLUME menunggu Q-02/D-15). */
-export const DASAR_ALOKASI = ["NILAI", "QTY", "BERAT", "VOLUME"] as const;
-export type DasarAlokasi = (typeof DASAR_ALOKASI)[number];
-
 /** enum_tipe_atribut (patch 03 varian). */
 export const TIPE_ATRIBUT = ["PILIHAN", "BEBAS"] as const;
 export type TipeAtribut = (typeof TIPE_ATRIBUT)[number];
@@ -265,7 +257,6 @@ export const CFG_INV_PARAMS = [
   "CFG-INV-08",
   "CFG-INV-09",
   "CFG-INV-10",
-  "CFG-INV-11",
   "CFG-INV-12",
   "CFG-INV-13",
 ] as const;
@@ -319,42 +310,13 @@ export function hitungQtySaranReorder(stokMinimum: number, stokMaksimum: number 
 }
 
 /**
- * Bobot alokasi landed cost per baris (INV-F11, CFG-INV-11).
- * NILAI → nilai gerakan; QTY → qty diminta; BERAT/VOLUME → atribut produk
- * (NULL menunggu Q-02 → dipakai 0 = tidak kebagian; divalidasi app).
- * Returns bobot mentah per baris — porsi = bobot/Σbobot × total_biaya.
+ * Helper alokasi biaya — implementasi FISIK di core packages
+ * (../core/alokasi, patch ddl/90 refactor 2026-11-25: dipakai inv &
+ * purchasing — bukti pemakai ≥2 modul → lapisan core). Re-ekspor di sini
+ * agar pemakai inv (helper/verifikator seed, spec unit) tetap kompilasi
+ * tanpa diubah.
  */
-export function hitungBobotAlokasi(
-  dasar: DasarAlokasi,
-  baris: readonly { nilai: number; qty: number; berat: number | null; volume: number | null }[],
-): number[] {
-  return baris.map((b) => {
-    switch (dasar) {
-      case "NILAI":
-        return Math.max(0, b.nilai);
-      case "QTY":
-        return Math.max(0, b.qty);
-      case "BERAT":
-        return Math.max(0, b.berat ?? 0);
-      case "VOLUME":
-        return Math.max(0, b.volume ?? 0);
-    }
-  });
-}
-
-/** Bagi porsi alokasi — sisa pembulatan ditaruhkan ke baris berbobot terbesar. */
-export function bagiAlokasi(totalBiaya: number, bobot: readonly number[]): number[] {
-  const total = bobot.reduce((a, b) => a + b, 0);
-  if (total <= 0 || bobot.length === 0) return bobot.map(() => 0);
-  const mentah = bobot.map((b) => (b / total) * totalBiaya);
-  const dibulatkan = mentah.map((v) => Math.round(v * 100) / 100);
-  const selisih = Math.round((totalBiaya - dibulatkan.reduce((a, b) => a + b, 0)) * 100) / 100;
-  if (selisih !== 0) {
-    const terbesar = dibulatkan.indexOf(Math.max(...bobot));
-    dibulatkan[terbesar] = Math.round((dibulatkan[terbesar] + selisih) * 100) / 100;
-  }
-  return dibulatkan;
-}
+export { hitungBobotAlokasi, bagiAlokasi } from "../core/alokasi";
 
 /** Bandingkan lot FEFO — kedaluwarsa terdekat dulu, NULL terakhir (INV-BR08). */
 export function bandingkanFefo(
