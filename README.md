@@ -398,3 +398,221 @@ Jest + ts-jest across `apps/api` (~40 spec files, `*.spec.ts` / `*.e2e-spec.ts`)
 
 Coding discipline for contributors (layer pyramid, scaffold rules, git commit hygiene) is
 specified in [AGENTS.md](AGENTS.md) and enforced by the guard scripts referenced there.
+
+---
+
+## Skills Pipeline / LLM Workflow Development Workflow
+
+This system is built by LLM coding agents driven by a locked library of
+**~80 skills** (`~/.agents/skills/` in the internal workspace). Every
+development phase has **one owning skill** (the executor); companion skills
+join as specialists or gates. Phases are wired by **artifacts** — each phase
+reads the previous phase's artifact and writes its own, so nothing is ever
+re-derived:
+
+```
+blueprint doc → ddl/*.sql → core_routes + @nexierp/schemas → OpenAPI (/api/docs-json) → E2E evidence
+```
+
+The Dexie/prototyping skill family (`prototype-*`, `mockup-generator`,
+`dexie-to-postgres-ddl`, …) is **retired** — only the active pipeline is
+shown below.
+
+### End-to-end wiring
+
+```
+ docs/peta-modul.md (module map — business source of truth)
+        │
+        ▼
+ ┌─ PHASE 1 · ANALYSIS & BLUEPRINT ───────────────────────────────────────┐
+ │ blueprint-analysis-core → blueprint-analysis → blueprint-audit         │
+ │ workflow-sod-integrasi (cross-module approval / SoD)                   │
+ └───────────────┬────────────────────────────────────────────────────────┘
+                 ▼  docs/analisa-modul-<m>.md (§1–§9, locked)
+ ┌─ PHASE 2 · DATABASE & DDL ─────────────────────────────────────────────┐
+ │ arsitektur-database (mandatory gate) → seed-realistik                  │
+ └───────────────┬────────────────────────────────────────────────────────┘
+                 ▼  ddl/NN-*.sql + Drizzle mirrors + verified seed
+ ┌─ PHASE 3 · BACKEND (NestJS) ───────────────────────────────────────────┐
+ │ rbac-nestjs-implementator-v2 (foundation, once)                        │
+ │ backend-scaffold-implementator (per feature/job)                       │
+ │ datascope-implementator · ledger-stok-implementator                    │
+ │   (gate: ledger-stok-verifikator) · swagger-zod-openapi                │
+ └───────────────┬────────────────────────────────────────────────────────┘
+                 ▼  apps/api/src/modules/<m> — frozen wire contract
+ ┌─ PHASE 4 · FRONTEND (Next.js) ─────────────────────────────────────────┐
+ │ frontend-scaffold-implementator (per page/feature)                     │
+ │ live-tabel-server · ui-guard-implementator                             │
+ │ tabel-ui-composer · tabel-action-enhancer · form-event-applier         │
+ │ page-card-enhancer · dashboard-analyzer                                │
+ └───────────────┬────────────────────────────────────────────────────────┘
+                 ▼  apps/web/src/modules/<m> — thin pages, split api/hooks
+ ┌─ PHASE 5 · QA & GATES ─────────────────────────────────────────────────┐
+ │ form-grid-action-verifikator (per-task E2E)                            │
+ │ workflow-e2e-kurasi (approval flows per role) · audit-kelengkapan-fitur│
+ │ soft-delete-auditor (auto) · security-auditor                          │
+ │ regression-gate → PASS/FAIL (no fixes)                                 │
+ └───────────────┬────────────────────────────────────────────────────────┘
+                 ▼  PASS regression-gate
+ ┌─ PHASE 6 · OPS & RELEASE ──────────────────────────────────────────────┐
+ │ devops-runner (podman dev stacks + rundev.sh + server deploy)          │
+ │ release-deploy (pre-flight gate → backup → migrations → smoke)         │
+ │ kubernetes-infra (hardening → MicroK8s → Helm)                         │
+ └────────────────────────────────────────────────────────────────────────┘
+
+ Maintenance loop (any time): refactor-modul-audit → dekomposisi-file-gemuk /
+ page-tipis-enforcer / refactor-crud-form / refactor-delete-mode — evidence
+ file:line, executed only after user approval.
+
+ Side path — strangler migration (separate internal repos):
+ arsitektur-backend-go      → migrasi-backend-go-plan      → backend-go-scaffold-implementator
+ arsitektur-backend-fastapi → migrasi-backend-fastapi-plan → backend-fastapi-scaffold-implementator
+```
+
+### Per-phase skill mapping
+
+#### Phase 1 — Analysis & Blueprint
+
+```
+input : docs/peta-modul.md · business requirements
+        │
+        ▼
+blueprint-analysis-core  → core needs (auth/RBAC/menus/audit) — runs BEFORE module blueprints
+blueprint-analysis       → docs/analisa-modul-<m>.md (§1–§9: features, roles,
+                           approval/SoD, business rules)
+blueprint-audit          → audited revision → analisa-modul-<m>-vN.md with
+                           traceability matrix
+workflow-sod-integrasi   → cross-module integration doc + approval workflow
+                           (core_workflow) + flowing workflow-instance seed
+        │
+        ▼
+output: locked blueprint — the single source for phases 2–5
+```
+
+#### Phase 2 — Database & DDL
+
+```
+input : blueprint §7–§8 (data & transactions)
+        │
+        ▼
+arsitektur-database → MANDATORY gate for every DDL/seed change: table
+                      classification (MASTER/TRANSAKSI/LINE/JUNCTION/LOG),
+                      audit trio created_at/updated_at/deleted_at, varchar
+                      buckets, enum/jsonb rules
+seed-realistik      → realistic PostgreSQL seed (logical volumes, actor and
+                      chronology consistency, automated seed verifier)
+        │
+        ▼
+output: ddl/NN-<domain>-<topic>.sql (ordered patch history)
+        + Drizzle mirrors apps/api/src/core/database/schema/<domain>.ts
+```
+
+#### Phase 3 — Backend (NestJS)
+
+```
+input : locked blueprint + DDL
+        │
+        ▼
+rbac-nestjs-implementator-v2   → foundation (once per repo): core_* tables,
+                                 deny-by-default guard, permission_code only in
+                                 core_routes, idempotent seed
+backend-scaffold-implementator → executor per feature/job — mode C generate ·
+                                 A extraction refactor · B post-refactor bug-fix
+datascope-implementator        → per-role/branch/warehouse data-scope
+ledger-stok-implementator      → stock posting points (gate: ledger-stok-verifikator)
+swagger-zod-openapi            → zod→OpenAPI (ApiZodBody/ApiZodOk, RFC 7807 errors)
+        │
+        ▼
+output: apps/api/src/modules/<m>/{controllers,services,domain,repositories}
+        + routes registered in core_routes (RBAC = permission source of truth)
+```
+
+#### Phase 4 — Frontend (Next.js)
+
+```
+input : API contract + blueprint §1–§6
+        │
+        ▼
+frontend-scaffold-implementator → executor per feature/page (kind-folder,
+                                  mode C generate · A extraction · B wiring)
+live-tabel-server               → MANDATORY server-side table rules (React Query)
+ui-guard-implementator          → permission-aware UI (codes = core_routes)
+tabel-ui-composer · tabel-action-enhancer · form-event-applier
+page-card-enhancer · dashboard-analyzer · frontend-media-library
+        │
+        ▼
+output: apps/web/src/modules/<m> — thin page.tsx, split api/hooks/errors/types
+```
+
+#### Phase 5 — QA & Gates
+
+```
+input : FE+BE per feature
+        │
+        ▼
+form-grid-action-verifikator → end-of-task gate: click → request → response
+                               → UI effect → DB row, verified in the browser
+workflow-e2e-kurasi          → approval flows curated with real-login E2E per
+                               role/step (positive + SoD/limit negatives)
+audit-kelengkapan-fitur      → master-data ecosystem completeness +
+                               cross-module anti-duplication
+soft-delete-auditor          → AUTO-triggered on every query change
+                               (deleted_at IS NULL contract)
+security-auditor             → OWASP audit + --strict gate on every
+                               auth/RBAC/upload/payment/webhook change
+regression-gate              → monorepo health gate: static + test suites +
+                               artifact consistency (DDL ↔ Drizzle ↔
+                               core_routes ↔ permissions) + runtime smoke
+        │
+        ▼
+output: PASS regression-gate — prerequisite for phase 6
+```
+
+#### Phase 6 — Ops & Release
+
+```
+input : PASS regression-gate
+        │
+        ▼
+devops-runner    → local podman infra + rundev.sh + rsync server deploy
+release-deploy   → pre-flight regression-gate → change inventory → DB backup →
+                   sequential idempotent migrations → build/ship →
+                   post-deploy smoke → rollback plan
+kubernetes-infra → Rocky 9 hardening → MicroK8s (Ansible) → per-stack Helm →
+                   cluster operations
+        │
+        ▼
+output: deployed release + release notes
+```
+
+### Execution method — coordinator + parallel sub-agents
+
+A large phase is executed as **coordinator + parallel sub-agents**: the owning
+skill acts as coordinator, splits the work into independent feature groups,
+and runs sub-agents concurrently (**max 3 at a time**):
+
+```
+ Coordinator (owning skill) — reads its position from repo artifacts
+    │
+    ├─ sub-agent 1 ◄─ feature group A (e.g. iam, 30 endpoints)   ┐
+    ├─ sub-agent 2 ◄─ feature group B (e.g. rbac, 21 endpoints)  ├─ PARALLEL (max 3)
+    └─ sub-agent 3 ◄─ feature group C (e.g. tenants, 20)         ┘
+         each sub-agent: ONE group WHOLE, 0-diff verification vs the
+         contract, guards + build/tests green, report carries evidence paths
+    │
+    ▼
+ Coordinator: single-point wiring (<m>.module.ts) → cross-agent fixes
+    → QA gates (phase 5) → local commit (Indonesian message, NO push)
+```
+
+Binding rules across all phases:
+
+- **One executor per job** — companion/gate skills never redo the owner's
+  work; gates only PASS/FAIL, they do not fix.
+- **Artifacts are the inter-phase contract** — the next phase never guesses;
+  it reads the previous phase's artifact.
+- **Gates cannot be skipped** — `regression-gate` before
+  `devops-runner`/`release-deploy`; `security-auditor` before release;
+  `ledger-stok-verifikator` before a new stock posting point counts as done.
+- **Commit discipline** — every finished task gets a local commit (Indonesian
+  message), never pushed.
